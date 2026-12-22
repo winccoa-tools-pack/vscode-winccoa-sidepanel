@@ -17,19 +17,24 @@
 ## ✨ Features
 
 ### 📊 System Monitoring
+
 Real-time monitoring of your WinCC OA system:
+
 - **System Status View** - Check if your WinCC OA system is online or offline
 - **Project Information** - View project name, version, and API endpoint
 - **Project Explorer** - Quick access to main project and subprojects
 
 ### 🎮 Manager Control
+
 Full control over WinCC OA managers:
+
 - **Manager List View** - See all managers with their status (running/stopped)
 - **Start/Stop/Restart** - Control individual managers via context menu
 - **Live Status Updates** - Automatic polling for manager state changes
 - **PID and Options Display** - See process IDs and manager options at a glance
 
 ### ⚡ Quick Actions
+
 - **Refresh CTRL Libraries** - Reload libraries with one click
 - **System Control** - Start, stop, or restart the entire WinCC OA system
 - **Right-click Context Menus** - Quick access to all actions
@@ -39,12 +44,14 @@ Full control over WinCC OA managers:
 ## 🚀 Getting Started
 
 ### Installation
+
 1. Open VS Code
 2. Go to Extensions (`Ctrl+Shift+X`)
 3. Search for "WinCC OA Sidepanel"
 4. Click Install
 
 ### Prerequisites
+
 This extension requires the **WinCC OA REST API** to be running. The API provides manager control and system information endpoints.
 
 **Important:** The REST API is available in a separate repository and must be started as a CTRL manager in your running WinCC OA project. Once the API manager is running, this extension can connect to it and provide full system monitoring and manager control capabilities.
@@ -67,6 +74,7 @@ Configure the API endpoint and polling interval in VS Code settings:
 ## 📋 Usage
 
 ### System View
+
 1. Click on the **WinCC OA** icon in the Activity Bar
 2. Expand the **System** section to see:
    - System status (Online/Offline)
@@ -75,6 +83,7 @@ Configure the API endpoint and polling interval in VS Code settings:
 3. Right-click on system status for Start/Stop/Restart actions
 
 ### Console View
+
 1. Click on the **WinCC OA** icon in the Activity Bar
 2. Expand the **Console** section to see all managers
 3. Right-click on any manager to:
@@ -112,6 +121,7 @@ WinCC OA and Siemens are trademarks of Siemens AG. This project is not affiliate
 ## 🤝 Contributing
 
 Contributions are welcome! Whether you want to:
+
 - Report bugs or issues
 - Suggest new features
 - Improve documentation

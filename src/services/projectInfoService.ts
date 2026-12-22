@@ -32,7 +32,7 @@ export class ProjectInfoService {
                 return null;
             }
 
-            const data = await response.json() as { success: boolean; projectInfo: ProjectInfo };
+            const data = (await response.json()) as { success: boolean; projectInfo: ProjectInfo };
             if (data.success && data.projectInfo) {
                 let projectInfo = data.projectInfo;
 
@@ -40,17 +40,22 @@ export class ProjectInfoService {
                 projectInfo.projectPath = path.normalize(projectInfo.projectPath);
 
                 // Check if subProjects is empty but config file exists
-                if ((!projectInfo.subProjects || projectInfo.subProjects.length === 0) && projectInfo.configPath) {
+                if (
+                    (!projectInfo.subProjects || projectInfo.subProjects.length === 0) &&
+                    projectInfo.configPath
+                ) {
                     console.log('[ProjectInfo] SubProjects empty, parsing config file...');
                     const subProjects = this.parseSubProjectsFromConfig(
-                        projectInfo.configPath, 
+                        projectInfo.configPath,
                         projectInfo.projectPath,
-                        projectInfo.projectName
+                        projectInfo.projectName,
                     );
                     if (subProjects.length > 0) {
-                        projectInfo.subProjects = subProjects.map(sp => sp.path);
-                        console.log(`[ProjectInfo] Found ${subProjects.length} subprojects in config file`);
-                        subProjects.forEach(sp => {
+                        projectInfo.subProjects = subProjects.map((sp) => sp.path);
+                        console.log(
+                            `[ProjectInfo] Found ${subProjects.length} subprojects in config file`,
+                        );
+                        subProjects.forEach((sp) => {
                             console.log(`  - ${sp.name}: ${sp.path}`);
                         });
                     } else {
@@ -73,9 +78,9 @@ export class ProjectInfoService {
      * Filters out the main project path
      */
     private static parseSubProjectsFromConfig(
-        configPath: string, 
-        mainProjectPath: string, 
-        mainProjectName?: string
+        configPath: string,
+        mainProjectPath: string,
+        mainProjectName?: string,
     ): SubProject[] {
         const subProjects: SubProject[] = [];
 
@@ -104,49 +109,51 @@ export class ProjectInfoService {
 
             for (const line of lines) {
                 const trimmed = line.trim();
-                
+
                 // Match proj_path = "..." or proj_path = '...'
                 const match = trimmed.match(/^proj_path\s*=\s*["']([^"']+)["']/);
                 if (match) {
                     foundProjPaths++;
                     let projPath = match[1];
-                    
+
                     console.log(`[ProjectInfo] Found proj_path #${foundProjPaths}: ${projPath}`);
-                    
+
                     // Convert forward slashes to backslashes for Windows
                     projPath = projPath.replace(/\//g, '\\');
-                    
+
                     // Normalize for comparison
                     const normalizedPath = path.normalize(projPath).toLowerCase();
-                    
+
                     console.log(`[ProjectInfo] Normalized: ${normalizedPath}`);
-                    
+
                     // Extract project name from path
                     const projectName = path.basename(projPath);
-                    
+
                     // Skip if it's the main project (compare both path and name)
                     if (normalizedPath === normalizedMainPath) {
                         console.log('[ProjectInfo] Skipping - matches main project path');
                         continue;
                     }
-                    
-                    if (mainProjectName && projectName.toLowerCase() === mainProjectName.toLowerCase()) {
+
+                    if (
+                        mainProjectName &&
+                        projectName.toLowerCase() === mainProjectName.toLowerCase()
+                    ) {
                         console.log('[ProjectInfo] Skipping - matches main project name');
                         continue;
                     }
 
                     console.log(`[ProjectInfo] Adding subproject: ${projectName}`);
-                    
+
                     subProjects.push({
                         name: projectName,
-                        path: projPath
+                        path: projPath,
                     });
                 }
             }
 
             console.log(`[ProjectInfo] Total proj_path entries found: ${foundProjPaths}`);
             console.log(`[ProjectInfo] Subprojects after filtering: ${subProjects.length}`);
-
         } catch (error) {
             console.error('[ProjectInfo] Error parsing config file:', error);
         }
