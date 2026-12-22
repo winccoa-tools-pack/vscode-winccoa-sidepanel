@@ -2,8 +2,10 @@ import * as vscode from 'vscode';
 import { ProjectInfoService } from '../services/projectInfoService';
 
 export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
-    private _onDidChangeTreeData: vscode.EventEmitter<SystemItem | undefined | null | void> = new vscode.EventEmitter<SystemItem | undefined | null | void>();
-    readonly onDidChangeTreeData: vscode.Event<SystemItem | undefined | null | void> = this._onDidChangeTreeData.event;
+    private _onDidChangeTreeData: vscode.EventEmitter<SystemItem | undefined | null | void> =
+        new vscode.EventEmitter<SystemItem | undefined | null | void>();
+    readonly onDidChangeTreeData: vscode.Event<SystemItem | undefined | null | void> =
+        this._onDidChangeTreeData.event;
 
     private oaSystemRunning: boolean = false;
     private statusCheckInterval: NodeJS.Timeout | undefined;
@@ -21,7 +23,7 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
 
     private startStatusCheck(): void {
         this.checkSystemStatus();
-        
+
         this.statusCheckInterval = setInterval(() => {
             this.checkSystemStatus();
         }, 30000);
@@ -30,7 +32,7 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
     private async checkSystemStatus(): Promise<void> {
         try {
             const projectInfo = await ProjectInfoService.getProjectInfo();
-            
+
             if (projectInfo) {
                 this.oaSystemRunning = true;
                 this.projectInfo = {
@@ -38,7 +40,7 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
                     project: projectInfo.projectName,
                     projectPath: projectInfo.projectPath,
                     apiEndpoint: 'http://localhost:3000',
-                    subProjects: projectInfo.subProjects || []
+                    subProjects: projectInfo.subProjects || [],
                 };
             } else {
                 this.oaSystemRunning = false;
@@ -74,16 +76,18 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
         if (!element) {
             const statusLabel = this.oaSystemRunning ? 'WinCC OA System' : 'WinCC OA System';
             const statusDesc = this.oaSystemRunning ? '● Online' : '○ Offline';
-            const statusTooltip = this.oaSystemRunning ? 'System is operational' : 'System is not running';
-            
+            const statusTooltip = this.oaSystemRunning
+                ? 'System is operational'
+                : 'System is not running';
+
             return Promise.resolve([
                 new SystemItem(
-                    statusLabel, 
-                    vscode.TreeItemCollapsibleState.None, 
-                    'systemStatus', 
+                    statusLabel,
+                    vscode.TreeItemCollapsibleState.None,
+                    'systemStatus',
                     statusDesc,
                     statusTooltip,
-                    this.oaSystemRunning
+                    this.oaSystemRunning,
                 ),
                 new SystemItem(
                     'Project Information',
@@ -91,7 +95,7 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
                     'projectInfo',
                     undefined,
                     'WinCC OA Project Details',
-                    undefined
+                    undefined,
                 ),
                 new SystemItem(
                     'Projects',
@@ -99,56 +103,109 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
                     'projects',
                     undefined,
                     'Main Project and Subprojects',
-                    undefined
-                )
+                    undefined,
+                ),
             ]);
         } else if (element.itemType === 'projectInfo') {
             if (this.projectInfo) {
                 return Promise.resolve([
-                    new SystemItem('Project Name', vscode.TreeItemCollapsibleState.None, 'info', this.projectInfo.project, undefined, undefined),
-                    new SystemItem('Version', vscode.TreeItemCollapsibleState.None, 'info', this.projectInfo.version, undefined, undefined),
-                    new SystemItem('API Endpoint', vscode.TreeItemCollapsibleState.None, 'info', this.projectInfo.apiEndpoint, undefined, undefined)
+                    new SystemItem(
+                        'Project Name',
+                        vscode.TreeItemCollapsibleState.None,
+                        'info',
+                        this.projectInfo.project,
+                        undefined,
+                        undefined,
+                    ),
+                    new SystemItem(
+                        'Version',
+                        vscode.TreeItemCollapsibleState.None,
+                        'info',
+                        this.projectInfo.version,
+                        undefined,
+                        undefined,
+                    ),
+                    new SystemItem(
+                        'API Endpoint',
+                        vscode.TreeItemCollapsibleState.None,
+                        'info',
+                        this.projectInfo.apiEndpoint,
+                        undefined,
+                        undefined,
+                    ),
                 ]);
             } else {
                 return Promise.resolve([
-                    new SystemItem('Project Name', vscode.TreeItemCollapsibleState.None, 'info', 'Not available', undefined, undefined),
-                    new SystemItem('Version', vscode.TreeItemCollapsibleState.None, 'info', 'Not available', undefined, undefined),
-                    new SystemItem('API Endpoint', vscode.TreeItemCollapsibleState.None, 'info', 'Not available', undefined, undefined)
+                    new SystemItem(
+                        'Project Name',
+                        vscode.TreeItemCollapsibleState.None,
+                        'info',
+                        'Not available',
+                        undefined,
+                        undefined,
+                    ),
+                    new SystemItem(
+                        'Version',
+                        vscode.TreeItemCollapsibleState.None,
+                        'info',
+                        'Not available',
+                        undefined,
+                        undefined,
+                    ),
+                    new SystemItem(
+                        'API Endpoint',
+                        vscode.TreeItemCollapsibleState.None,
+                        'info',
+                        'Not available',
+                        undefined,
+                        undefined,
+                    ),
                 ]);
             }
         } else if (element.itemType === 'projects') {
             if (this.projectInfo) {
                 const items: SystemItem[] = [];
-                
-                items.push(new SystemItem(
-                    this.projectInfo.project,
-                    vscode.TreeItemCollapsibleState.None,
-                    'projectPath',
-                    '(Main Project)',
-                    `Open in Explorer: ${this.projectInfo.projectPath}`,
-                    undefined,
-                    this.projectInfo.projectPath
-                ));
-                
+
+                items.push(
+                    new SystemItem(
+                        this.projectInfo.project,
+                        vscode.TreeItemCollapsibleState.None,
+                        'projectPath',
+                        '(Main Project)',
+                        `Open in Explorer: ${this.projectInfo.projectPath}`,
+                        undefined,
+                        this.projectInfo.projectPath,
+                    ),
+                );
+
                 if (this.projectInfo.subProjects && this.projectInfo.subProjects.length > 0) {
-                    this.projectInfo.subProjects.forEach(subProjectPath => {
+                    this.projectInfo.subProjects.forEach((subProjectPath) => {
                         const projectName = subProjectPath.split(/[/\\]/).pop() || subProjectPath;
-                        items.push(new SystemItem(
-                            projectName,
-                            vscode.TreeItemCollapsibleState.None,
-                            'projectPath',
-                            '(Subproject)',
-                            `Open in Explorer: ${subProjectPath}`,
-                            undefined,
-                            subProjectPath
-                        ));
+                        items.push(
+                            new SystemItem(
+                                projectName,
+                                vscode.TreeItemCollapsibleState.None,
+                                'projectPath',
+                                '(Subproject)',
+                                `Open in Explorer: ${subProjectPath}`,
+                                undefined,
+                                subProjectPath,
+                            ),
+                        );
                     });
                 }
-                
+
                 return Promise.resolve(items);
             } else {
                 return Promise.resolve([
-                    new SystemItem('No projects available', vscode.TreeItemCollapsibleState.None, 'info', undefined, undefined, undefined)
+                    new SystemItem(
+                        'No projects available',
+                        vscode.TreeItemCollapsibleState.None,
+                        'info',
+                        undefined,
+                        undefined,
+                        undefined,
+                    ),
                 ]);
             }
         }
@@ -157,7 +214,7 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
 
     async startOASystem(): Promise<void> {
         vscode.window.showInformationMessage('⟳ Starting WinCC OA System...');
-        
+
         setTimeout(() => {
             this.oaSystemRunning = true;
             this.refresh();
@@ -169,12 +226,12 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
         const answer = await vscode.window.showWarningMessage(
             'Are you sure you want to stop the WinCC OA System?',
             'Yes',
-            'No'
+            'No',
         );
-        
+
         if (answer === 'Yes') {
             vscode.window.showInformationMessage('⏹ Stopping WinCC OA System...');
-            
+
             setTimeout(() => {
                 this.oaSystemRunning = false;
                 this.refresh();
@@ -187,12 +244,12 @@ export class SystemTreeProvider implements vscode.TreeDataProvider<SystemItem> {
         const answer = await vscode.window.showWarningMessage(
             'Are you sure you want to restart the WinCC OA System?',
             'Yes',
-            'No'
+            'No',
         );
-        
+
         if (answer === 'Yes') {
             vscode.window.showInformationMessage('⟳ Restarting WinCC OA System...');
-            
+
             setTimeout(() => {
                 this.oaSystemRunning = true;
                 this.refresh();
@@ -206,19 +263,26 @@ class SystemItem extends vscode.TreeItem {
     constructor(
         public readonly label: string,
         public readonly collapsibleState: vscode.TreeItemCollapsibleState,
-        public readonly itemType: 'systemStatus' | 'projectInfo' | 'info' | 'projects' | 'projectPath',
+        public readonly itemType:
+            'systemStatus' | 'projectInfo' | 'info' | 'projects' | 'projectPath',
         public readonly description?: string,
         public readonly tooltipText?: string,
         public readonly isRunning?: boolean,
-        public readonly projectPath?: string
+        public readonly projectPath?: string,
     ) {
         super(label, collapsibleState);
-        
+
         if (itemType === 'systemStatus') {
             if (isRunning) {
-                this.iconPath = new vscode.ThemeIcon('pulse', new vscode.ThemeColor('testing.iconPassed'));
+                this.iconPath = new vscode.ThemeIcon(
+                    'pulse',
+                    new vscode.ThemeColor('testing.iconPassed'),
+                );
             } else {
-                this.iconPath = new vscode.ThemeIcon('circle-slash', new vscode.ThemeColor('testing.iconFailed'));
+                this.iconPath = new vscode.ThemeIcon(
+                    'circle-slash',
+                    new vscode.ThemeColor('testing.iconFailed'),
+                );
             }
             this.contextValue = 'systemStatus';
             this.tooltip = tooltipText;
@@ -239,7 +303,7 @@ class SystemItem extends vscode.TreeItem {
             this.command = {
                 command: 'revealFileInOS',
                 title: 'Open in Explorer',
-                arguments: [vscode.Uri.file(projectPath!)]
+                arguments: [vscode.Uri.file(projectPath!)],
             };
         } else if (itemType === 'info') {
             this.iconPath = new vscode.ThemeIcon('symbol-property');

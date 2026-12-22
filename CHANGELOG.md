@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.1] - 2025-12-14
 
 ### Added
+
 - Structured logging system with ExtensionOutputChannel
 - Configurable log levels: ERROR, WARN, INFO, DEBUG, TRACE
 - Visual log level icons (❌ ⚠️ ℹ️ 🔍 🔬) in output channel
@@ -24,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Version counter system in local builds (test-local-XX format)
 
 ### Changed
+
 - Replaced console logging with unified ExtensionOutputChannel (matching ctrllang extension)
 - Updated log level setting to use uppercase values for consistency
 - Improved error reporting with structured log messages
@@ -31,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2025-12-10
 
 ### Added
+
 - Initial release
 - System view for WinCC OA project monitoring
 - Console view for manager monitoring and control
@@ -40,4 +43,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CTRL Library reload functionality
 - Project information display
 - Configuration file quick access
-
