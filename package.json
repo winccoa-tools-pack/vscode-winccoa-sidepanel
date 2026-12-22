@@ -177,6 +177,7 @@
     "lint:md": "markdownlint \"**/*.md\" --ignore node_modules",
     "format:check": "prettier --check \"src/**/*.ts\"",
     "test": "node ./dist/test/runTest.js",
+    "test:unit": "npm test",
     "watch": "tsc --build --watch",
     "package": "vsce package --no-dependencies",
     "vscode:prepublish": "npm run compile"
