@@ -2,7 +2,7 @@
   "name": "winccoa-sidepanel",
   "displayName": "WinCC OA Sidepanel",
   "publisher": "winccoa-tools-pack",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "winccoa-tools-pack",
   "license": "MIT",
   "description": "Tree view panels for WinCC OA system and manager monitoring",
@@ -156,7 +156,13 @@
         },
         "winccoaSidepanel.logLevel": {
           "type": "string",
-          "enum": ["ERROR", "WARN", "INFO", "DEBUG", "TRACE"],
+          "enum": [
+            "ERROR",
+            "WARN",
+            "INFO",
+            "DEBUG",
+            "TRACE"
+          ],
           "default": "INFO",
           "description": "Log level for the extension output channel",
           "enumDescriptions": [

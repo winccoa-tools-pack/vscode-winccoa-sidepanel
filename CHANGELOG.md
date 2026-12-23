@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-23
+
+### Added
+
+- Add rebase-open-prs workflow
+
+### Fixed
+
+- align test dependency and update cross-spawn (#63)
+- align sidepanel branch protections (#64)
+- auto-merge major Dependabot updates (#60)
+- use organization marketplace publisher (#39)
+
+### Changed
+
+- bump crazy-max/ghaction-github-labeler from 6 to 7 (#40)
+- deps-dev(deps-dev): bump glob from 13.0.6 to 15.0.9 (#66)
+- deps-dev(deps-dev): bump @vscode/vsce from 3.7.1 to 4.1.1 (#43)
+- bump serialize-javascript and mocha (#59)
+- add pull request activity labels (#61)
+- align .github with the template (workflows, rulesets, settings) (#37)
+- use org changelog actions, drop local copies (#36)
+- refresh README badges/requirements
+- fix template text and license grammar
+- migrate to org-level reusable workflows
+- deps-dev(deps-dev): bump glob from 13.0.0 to 13.0.6
+- Finalize changelog for 0.1.1
+- bump actions/checkout from 4 to 6
+
 ## [Unreleased]
 
 ## [0.1.1] - 2025-12-14
