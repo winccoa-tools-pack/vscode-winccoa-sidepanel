@@ -4,6 +4,7 @@ node_modules/
 # Build output
 dist/
 bin/
+*.vsix
 
 # IDE
 .vscode/
@@ -25,6 +26,7 @@ yarn-error.log*
 
 # Testing
 coverage/
+.vscode-test/
 
 # Temporary files
 *.tmp

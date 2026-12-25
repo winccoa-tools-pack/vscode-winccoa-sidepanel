@@ -2,9 +2,9 @@
 
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)
+![VS Marketplace](https://img.shields.io/visual-studio-marketplace/v/RichardJanisch.winccoa-sidepanel?label=VS%20Marketplace)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![VS Code](https://img.shields.io/badge/VS%20Code-^1.106.3-007ACC.svg)
+![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.110.0-007ACC.svg)
 
 **Monitor and control your WinCC OA Project directly from Visual Studio Code**
 
@@ -17,19 +17,24 @@
 ## ✨ Features
 
 ### 📊 System Monitoring
+
 Real-time monitoring of your WinCC OA system:
+
 - **System Status View** - Check if your WinCC OA system is online or offline
 - **Project Information** - View project name, version, and API endpoint
 - **Project Explorer** - Quick access to main project and subprojects
 
 ### 🎮 Manager Control
+
 Full control over WinCC OA managers:
+
 - **Manager List View** - See all managers with their status (running/stopped)
 - **Start/Stop/Restart** - Control individual managers via context menu
 - **Live Status Updates** - Automatic polling for manager state changes
 - **PID and Options Display** - See process IDs and manager options at a glance
 
 ### ⚡ Quick Actions
+
 - **Refresh CTRL Libraries** - Reload libraries with one click
 - **System Control** - Start, stop, or restart the entire WinCC OA system
 - **Right-click Context Menus** - Quick access to all actions
@@ -39,12 +44,14 @@ Full control over WinCC OA managers:
 ## 🚀 Getting Started
 
 ### Installation
+
 1. Open VS Code
 2. Go to Extensions (`Ctrl+Shift+X`)
 3. Search for "WinCC OA Sidepanel"
 4. Click Install
 
 ### Prerequisites
+
 This extension requires the **WinCC OA REST API** to be running. The API provides manager control and system information endpoints.
 
 **Important:** The REST API is available in a separate repository and must be started as a CTRL manager in your running WinCC OA project. Once the API manager is running, this extension can connect to it and provide full system monitoring and manager control capabilities.
@@ -67,6 +74,7 @@ Configure the API endpoint and polling interval in VS Code settings:
 ## 📋 Usage
 
 ### System View
+
 1. Click on the **WinCC OA** icon in the Activity Bar
 2. Expand the **System** section to see:
    - System status (Online/Offline)
@@ -75,6 +83,7 @@ Configure the API endpoint and polling interval in VS Code settings:
 3. Right-click on system status for Start/Stop/Restart actions
 
 ### Console View
+
 1. Click on the **WinCC OA** icon in the Activity Bar
 2. Expand the **Console** section to see all managers
 3. Right-click on any manager to:
@@ -87,7 +96,7 @@ Configure the API endpoint and polling interval in VS Code settings:
 
 ## 🛠️ Requirements
 
-- Visual Studio Code 1.80.0 or higher
+- Visual Studio Code 1.110.0 or higher
 - WinCC OA installation with REST API running
 - Valid WinCC OA project
 - **WinCC OA REST API Manager** - Must be started as a CTRL manager in your project (available in separate repository)
@@ -112,6 +121,7 @@ WinCC OA and Siemens are trademarks of Siemens AG. This project is not affiliate
 ## 🤝 Contributing
 
 Contributions are welcome! Whether you want to:
+
 - Report bugs or issues
 - Suggest new features
 - Improve documentation
@@ -139,9 +149,9 @@ Made with ❤️ for the WinCC OA community
 
 ## 📜 License
 
-This project is basically licensed under the **MIT License** - see the [LICENSE](https://github.com/winccoa-tools-pack/.github/blob/main/LICENSE) file for details.
+This project is licensed under the **MIT License** - see the [LICENSE](https://github.com/winccoa-tools-pack/.github/blob/main/LICENSE) file for details.
 
-It might happens, that the partial repositories contains third party SW which are using other license models.
+Some repositories may contain third-party software under different license terms.
 
 ---
 

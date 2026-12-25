@@ -1,5 +1,4 @@
 name: "Git Flow Branch Protection"
-id: 12345
 target: "branch"
 enforcement: "active"
 conditions:
@@ -20,12 +19,10 @@ rules:
     parameters:
       strict_required_status_checks_policy: true
       required_status_checks:
-        - context: "test (18.x)"
-        - context: "test (20.x)"
-        - context: "package"
+        - context: "ci-cd / CI/CD Pipeline - Required"
+        - context: "PR Labels - Required"
+        - context: "ci-cd / Validate Git Flow + Conventional Commits"
   - type: "non_fast_forward"
-    parameters: {}
-  - type: "required_signatures"
     parameters: {}
 bypass_actors:
   - actor_id: 1
